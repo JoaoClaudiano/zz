@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Painel comparativo — doenças respiratórias por unidade de saúde</title>
+</head>
+<body style="margin:0;">
+<div id="app-root"></div>
+<style>
+body { margin: 0; }
+#app-root {
+  --paper: #EAF0EE;
+  --ink: #17262A;
+  --ink-soft: #4B5C58;
+  --line: #C3CFC9;
+  --brick: #C1442D;
+  --brick-ink: #7A2A1B;
+  --teal: #2E6E62;
+  --teal-bg: #DCEAE6;
+  --ochre: #C98A2E;
+  font-family: 'IBM Plex Sans', -apple-system, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  padding: 0;
+  line-height: 1.5;
+}
+#app-root * { box-sizing: border-box; }
+#app-root .masthead {
+  border-bottom: 3px double var(--ink);
+  padding: 20px 20px 14px;
+}
+#app-root .eyebrow {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--brick-ink);
+  text-transform: uppercase;
+  margin: 0 0 6px;
+}
+#app-root h1 {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-weight: 600;
+  font-size: 26px;
+  margin: 0 0 8px;
+  line-height: 1.15;
+}
+#app-root .meta-row {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: var(--ink-soft);
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+  margin-top: 8px;
+}
+#app-root section { padding: 20px; border-bottom: 1px solid var(--line); }
+#app-root section:last-child { border-bottom: none; }
+#app-root h2 {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 17px;
+  font-weight: 600;
+  margin: 0 0 4px;
+}
+#app-root .section-sub {
+  font-size: 13px;
+  color: var(--ink-soft);
+  margin: 0 0 16px;
+}
+#app-root .unit-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+#app-root .unit-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--card-color, var(--teal));
+  border-radius: 4px;
+  padding: 12px 14px;
+}
+#app-root .unit-card .name { font-weight: 600; font-size: 14px; margin: 0 0 2px; }
+#app-root .unit-card .bairro { font-size: 12px; color: var(--ink-soft); margin: 0 0 8px; }
+#app-root .badge {
+  display: inline-block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 2px 6px;
+  border-radius: 3px;
+  background: var(--teal-bg);
+  color: var(--teal);
+  margin-bottom: 8px;
+}
+#app-root .unit-stats { font-size: 12px; color: var(--ink-soft); margin-bottom: 8px; }
+#app-root .unit-stats b { color: var(--ink); font-family: 'IBM Plex Mono', monospace; }
+#app-root .unit-actions { display: flex; gap: 6px; }
+#app-root button {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 12px;
+  padding: 6px 10px;
+  border: 1px solid var(--ink);
+  background: #fff;
+  color: var(--ink);
+  border-radius: 3px;
+  cursor: pointer;
+}
+#app-root button:hover { background: var(--ink); color: #fff; }
+#app-root button.primary { background: var(--brick); border-color: var(--brick); color: #fff; }
+#app-root button.primary:hover { background: var(--brick-ink); border-color: var(--brick-ink); }
+#app-root button.danger { border-color: var(--brick); color: var(--brick-ink); }
+#app-root button.danger:hover { background: var(--brick); color: #fff; }
+#app-root button.small { padding: 3px 8px; font-size: 11px; }
+#app-root form.inline-form {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 14px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+  align-items: end;
+}
+#app-root label { display: block; font-size: 11px; color: var(--ink-soft); margin-bottom: 3px; font-family: 'IBM Plex Mono', monospace; text-transform: uppercase; letter-spacing: 0.03em; }
+#app-root input, #app-root select, #app-root textarea {
+  width: 100%;
+  padding: 7px 8px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  font-size: 13px;
+  font-family: 'IBM Plex Sans', sans-serif;
+  background: #fcfdfc;
+  color: var(--ink);
+}
+#app-root textarea { font-family: 'IBM Plex Mono', monospace; font-size: 12px; min-height: 90px; resize: vertical; }
+#app-root table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 10px; }
+#app-root th { text-align: left; font-family: 'IBM Plex Mono', monospace; font-size: 10px; text-transform: uppercase; color: var(--ink-soft); border-bottom: 1px solid var(--ink); padding: 5px 6px; }
+#app-root td { padding: 5px 6px; border-bottom: 1px solid var(--line); font-family: 'IBM Plex Mono', monospace; }
+#app-root .checks { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+#app-root .check-item { display: flex; align-items: center; gap: 6px; background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: 5px 12px 5px 8px; font-size: 12px; }
+#app-root .check-item input { width: auto; }
+#app-root .swatch { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+#app-root .metric-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-bottom: 18px; }
+#app-root .metric-card { background: #fff; border: 1px solid var(--line); border-radius: 4px; padding: 10px 12px; border-top: 3px solid var(--card-color, var(--teal)); }
+#app-root .metric-card .m-label { font-size: 11px; color: var(--ink-soft); margin: 0 0 4px; }
+#app-root .metric-card .m-value { font-family: 'Source Serif 4', Georgia, serif; font-size: 22px; font-weight: 600; margin: 0; }
+#app-root .empty { text-align: center; padding: 30px 16px; color: var(--ink-soft); font-size: 13px; }
+#app-root .empty b { color: var(--ink); }
+#app-root .toast { font-size: 12px; color: var(--brick-ink); margin-top: 8px; min-height: 16px; }
+#app-root details { margin-bottom: 14px; }
+#app-root summary { cursor: pointer; font-size: 12px; color: var(--teal); font-weight: 600; }
+#app-root .csv-help { font-size: 11px; color: var(--ink-soft); margin: 6px 0; font-family: 'IBM Plex Mono', monospace; background: #fff; padding: 8px; border-radius: 3px; border: 1px solid var(--line); }
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+(function () {
+  var STORE_KEY = 'painel-respiratorio-state';
+  var PALETTE = ['#2E6E62', '#C98A2E', '#4A3AA7', '#C1442D', '#1BAF7A', '#2A78D6', '#E87BA4', '#008300'];
+
+  var state = { units: [], data: {}, compare: [] };
+  var chart = null;
+
+  var root = document.getElementById('app-root');
+
+  function uid() { return 'u' + Math.random().toString(36).slice(2, 9); }
+
+  function nextColor() {
+    var used = state.units.map(function (u) { return u.color; });
+    for (var i = 0; i < PALETTE.length; i++) {
+      if (used.indexOf(PALETTE[i]) === -1) return PALETTE[i];
+    }
+    return PALETTE[state.units.length % PALETTE.length];
+  }
+
+  async function save() {
+    try {
+      localStorage.setItem(STORE_KEY, JSON.stringify(state));
+    } catch (e) {
+      console.error('Falha ao salvar', e);
+    }
+  }
+
+  async function load() {
+    try {
+      var raw = localStorage.getItem(STORE_KEY);
+      if (raw) {
+        var parsed = JSON.parse(raw);
+        state.units = parsed.units || [];
+        state.data = parsed.data || {};
+        state.compare = parsed.compare || [];
+      }
+    } catch (e) {
+      // sem dados salvos ainda
+    }
+  }
+
+  function monthsSorted(unitIds) {
+    var set = {};
+    unitIds.forEach(function (id) {
+      (state.data[id] || []).forEach(function (row) { set[row.mes] = true; });
+    });
+    return Object.keys(set).sort();
+  }
+
+  function totalResp(unitId) {
+    return (state.data[unitId] || []).reduce(function (acc, r) { return acc + (Number(r.resp) || 0); }, 0);
+  }
+
+  function render() {
+    var html = '';
+
+    html += '<div class="masthead">' +
+      '<p class="eyebrow">Vigilância em saúde &mdash; painel comparativo</p>' +
+      '<h1>Internações e atendimentos por causas respiratórias</h1>' +
+      '<div class="meta-row">' +
+        '<span>UNIDADES CADASTRADAS: ' + state.units.length + '</span>' +
+        '<span>FONTE DOS DADOS: informada manualmente pelo usuário (TabNet/SIH, SISAB ou CNES)</span>' +
+        '<span>CID-10: capítulo J (J00&ndash;J99)</span>' +
+      '</div>' +
+    '</div>';
+
+    // Section 1: units
+    html += '<section id="sec-units">' +
+      '<h2>Unidades</h2>' +
+      '<p class="section-sub">Cadastre os postos, UPAs ou hospitais de referência de cada região que você quer comparar.</p>';
+
+    if (state.units.length === 0) {
+      html += '<div class="empty">Nenhuma unidade cadastrada ainda.<br><b>Adicione a primeira unidade abaixo</b> &mdash; ex: "UPA Papicu" ou "HGF (ref. Papicu)".</div>';
+    } else {
+      html += '<div class="unit-grid">';
+      state.units.forEach(function (u) {
+        var tot = totalResp(u.id);
+        html += '<div class="unit-card" style="--card-color:' + u.color + '">' +
+          '<p class="name">' + escapeHtml(u.name) + '</p>' +
+          '<p class="bairro">' + escapeHtml(u.bairro || 'bairro não informado') + '</p>' +
+          '<span class="badge">' + escapeHtml(u.tipo) + '</span>' +
+          '<p class="unit-stats">Casos respiratórios (total): <b>' + tot + '</b></p>' +
+          '<div class="unit-actions">' +
+            '<button class="small" data-action="select-unit" data-id="' + u.id + '">Lançar dados</button>' +
+            '<button class="small danger" data-action="delete-unit" data-id="' + u.id + '">Remover</button>' +
+          '</div>' +
+        '</div>';
+      });
+      html += '</div>';
+    }
+
+    html += '<form id="form-add-unit" class="inline-form">' +
+      '<div><label for="f-name">Nome da unidade</label><input id="f-name" placeholder="UPA Itaperi" required></div>' +
+      '<div><label for="f-bairro">Bairro / região</label><input id="f-bairro" placeholder="Itaperi"></div>' +
+      '<div><label for="f-tipo">Tipo</label><select id="f-tipo">' +
+        '<option>UPA</option><option>Posto de saúde / UBS</option><option>Hospital de referência</option><option>Outro</option>' +
+      '</select></div>' +
+      '<div><button type="submit" class="primary">Adicionar unidade</button></div>' +
+    '</form>' +
+    '</section>';
+
+    // Section 2: data entry
+    html += '<section id="sec-data">' +
+      '<h2>Lançar dados</h2>' +
+      '<p class="section-sub">Digite os números que você tirou do TabNet/SIH (internações) ou do SISAB (atendimentos), mês a mês. Ou importe um CSV.</p>';
+
+    if (state.units.length === 0) {
+      html += '<div class="empty">Cadastre uma unidade primeiro para poder lançar dados.</div>';
+    } else {
+      html += '<div style="margin-bottom:10px;"><label for="sel-unit">Unidade</label><select id="sel-unit" style="max-width:280px;">';
+      state.units.forEach(function (u) {
+        html += '<option value="' + u.id + '"' + (u.id === state.selectedUnit ? ' selected' : '') + '>' + escapeHtml(u.name) + '</option>';
+      });
+      html += '</select></div>';
+
+      html += '<form id="form-add-row" class="inline-form">' +
+        '<div><label for="r-mes">Mês</label><input id="r-mes" type="month" required></div>' +
+        '<div><label for="r-resp">Casos respiratórios</label><input id="r-resp" type="number" min="0" step="1" required></div>' +
+        '<div><label for="r-total">Total de casos (opcional)</label><input id="r-total" type="number" min="0" step="1"></div>' +
+        '<div><button type="submit" class="primary">Adicionar</button></div>' +
+      '</form>';
+
+      html += '<details><summary>Importar CSV em vez de digitar linha por linha</summary>' +
+        '<div class="csv-help">Formato esperado, uma linha por mês:<br>ano-mes,casos_respiratorios,casos_totais(opcional)<br>2024-01,34,210<br>2024-02,41,198</div>' +
+        '<textarea id="csv-input" placeholder="2024-01,34,210&#10;2024-02,41,198"></textarea>' +
+        '<div style="margin-top:8px;"><button id="btn-import-csv">Importar para a unidade selecionada</button></div>' +
+      '</details>';
+
+      var rows = (state.data[state.selectedUnit] || []).slice().sort(function (a, b) { return a.mes < b.mes ? -1 : 1; });
+      if (rows.length) {
+        html += '<table><thead><tr><th>Mês</th><th>Resp.</th><th>Total</th><th></th></tr></thead><tbody>';
+        rows.forEach(function (r) {
+          html += '<tr><td>' + r.mes + '</td><td>' + r.resp + '</td><td>' + (r.total || '&mdash;') + '</td>' +
+            '<td><button class="small danger" data-action="delete-row" data-unit="' + state.selectedUnit + '" data-mes="' + r.mes + '">remover</button></td></tr>';
+        });
+        html += '</tbody></table>';
+      }
+      html += '<div id="toast-data" class="toast"></div>';
+    }
+    html += '</section>';
+
+    // Section 3: compare
+    html += '<section id="sec-compare">' +
+      '<h2>Comparar regiões</h2>' +
+      '<p class="section-sub">Selecione 2 ou mais unidades para comparar a incidência respiratória ao longo do tempo.</p>';
+
+    if (state.units.length < 2) {
+      html += '<div class="empty">Cadastre pelo menos <b>duas unidades</b> com dados lançados para comparar.</div>';
+    } else {
+      html += '<div class="checks">';
+      state.units.forEach(function (u) {
+        var checked = state.compare.indexOf(u.id) !== -1 ? ' checked' : '';
+        html += '<label class="check-item"><input type="checkbox" data-action="toggle-compare" data-id="' + u.id + '"' + checked + '>' +
+          '<span class="swatch" style="background:' + u.color + '"></span>' + escapeHtml(u.name) + '</label>';
+      });
+      html += '</div>';
+
+      var sel = state.compare.filter(function (id) { return state.units.some(function (u) { return u.id === id; }); });
+      if (sel.length >= 1) {
+        html += '<div class="metric-row">';
+        sel.forEach(function (id) {
+          var u = state.units.find(function (x) { return x.id === id; });
+          var rowsU = state.data[id] || [];
+          var tot = totalResp(id);
+          var media = rowsU.length ? Math.round((tot / rowsU.length) * 10) / 10 : 0;
+          html += '<div class="metric-card" style="--card-color:' + u.color + '">' +
+            '<p class="m-label">' + escapeHtml(u.name) + '</p>' +
+            '<p class="m-value">' + tot + '</p>' +
+            '<p class="m-label">média mensal: ' + media + '</p>' +
+          '</div>';
+        });
+        html += '</div>';
+        html += '<div style="position:relative; height:300px;"><canvas id="chart-compare" role="img" aria-label="Gráfico de linha comparando casos respiratórios mensais entre as unidades selecionadas"></canvas></div>';
+      } else {
+        html += '<div class="empty">Marque as unidades acima para ver o gráfico.</div>';
+      }
+    }
+    html += '</section>';
+
+    root.innerHTML = html;
+    attachHandlers();
+    drawChart();
+  }
+
+  function escapeHtml(s) {
+    return String(s || '').replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+
+  function attachHandlers() {
+    var formUnit = document.getElementById('form-add-unit');
+    if (formUnit) {
+      formUnit.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var name = document.getElementById('f-name').value.trim();
+        if (!name) return;
+        var unit = {
+          id: uid(),
+          name: name,
+          bairro: document.getElementById('f-bairro').value.trim(),
+          tipo: document.getElementById('f-tipo').value,
+          color: nextColor()
+        };
+        state.units.push(unit);
+        state.data[unit.id] = [];
+        state.selectedUnit = unit.id;
+        save();
+        render();
+      });
+    }
+
+    root.querySelectorAll('[data-action="delete-unit"]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var id = btn.getAttribute('data-id');
+        state.units = state.units.filter(function (u) { return u.id !== id; });
+        delete state.data[id];
+        state.compare = state.compare.filter(function (x) { return x !== id; });
+        if (state.selectedUnit === id) state.selectedUnit = state.units[0] ? state.units[0].id : null;
+        save();
+        render();
+      });
+    });
+
+    root.querySelectorAll('[data-action="select-unit"]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        state.selectedUnit = btn.getAttribute('data-id');
+        render();
+        var el = document.getElementById('sec-data');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    var selUnit = document.getElementById('sel-unit');
+    if (selUnit) {
+      selUnit.addEventListener('change', function () {
+        state.selectedUnit = selUnit.value;
+        render();
+      });
+    }
+
+    var formRow = document.getElementById('form-add-row');
+    if (formRow) {
+      formRow.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var mes = document.getElementById('r-mes').value;
+        var resp = document.getElementById('r-resp').value;
+        var total = document.getElementById('r-total').value;
+        var toast = document.getElementById('toast-data');
+        if (!mes || resp === '') {
+          if (toast) toast.textContent = 'Preencha o mês e o número de casos respiratórios.';
+          return;
+        }
+        var arr = state.data[state.selectedUnit] || (state.data[state.selectedUnit] = []);
+        var existing = arr.find(function (r) { return r.mes === mes; });
+        if (existing) {
+          existing.resp = Number(resp);
+          existing.total = total === '' ? undefined : Number(total);
+        } else {
+          arr.push({ mes: mes, resp: Number(resp), total: total === '' ? undefined : Number(total) });
+        }
+        save();
+        render();
+      });
+    }
+
+    root.querySelectorAll('[data-action="delete-row"]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var unitId = btn.getAttribute('data-unit');
+        var mes = btn.getAttribute('data-mes');
+        state.data[unitId] = (state.data[unitId] || []).filter(function (r) { return r.mes !== mes; });
+        save();
+        render();
+      });
+    });
+
+    var btnCsv = document.getElementById('btn-import-csv');
+    if (btnCsv) {
+      btnCsv.addEventListener('click', function () {
+        var raw = document.getElementById('csv-input').value.trim();
+        var toast = document.getElementById('toast-data');
+        if (!raw) return;
+        var lines = raw.split(/\r?\n/);
+        var arr = state.data[state.selectedUnit] || (state.data[state.selectedUnit] = []);
+        var count = 0;
+        lines.forEach(function (line) {
+          var parts = line.split(',').map(function (p) { return p.trim(); });
+          if (parts.length < 2) return;
+          var mes = parts[0];
+          var resp = Number(parts[1]);
+          var total = parts[2] !== undefined && parts[2] !== '' ? Number(parts[2]) : undefined;
+          if (!/^\d{4}-\d{2}$/.test(mes) || isNaN(resp)) return;
+          var existing = arr.find(function (r) { return r.mes === mes; });
+          if (existing) { existing.resp = resp; existing.total = total; }
+          else { arr.push({ mes: mes, resp: resp, total: total }); }
+          count++;
+        });
+        if (toast) toast.textContent = count ? (count + ' linha(s) importada(s).') : 'Nenhuma linha válida encontrada. Confira o formato.';
+        save();
+        render();
+      });
+    }
+
+    root.querySelectorAll('[data-action="toggle-compare"]').forEach(function (chk) {
+      chk.addEventListener('change', function () {
+        var id = chk.getAttribute('data-id');
+        if (chk.checked) {
+          if (state.compare.indexOf(id) === -1) state.compare.push(id);
+        } else {
+          state.compare = state.compare.filter(function (x) { return x !== id; });
+        }
+        save();
+        render();
+      });
+    });
+  }
+
+  function drawChart() {
+    if (chart) { chart.destroy(); chart = null; }
+    var canvas = document.getElementById('chart-compare');
+    if (!canvas) return;
+    var sel = state.compare.filter(function (id) { return state.units.some(function (u) { return u.id === id; }); });
+    var months = monthsSorted(sel);
+    var datasets = sel.map(function (id) {
+      var u = state.units.find(function (x) { return x.id === id; });
+      var byMonth = {};
+      (state.data[id] || []).forEach(function (r) { byMonth[r.mes] = r.resp; });
+      return {
+        label: u.name,
+        data: months.map(function (m) { return byMonth[m] !== undefined ? byMonth[m] : null; }),
+        borderColor: u.color,
+        backgroundColor: u.color,
+        spanGaps: true,
+        tension: 0.15,
+        pointRadius: 3
+      };
+    });
+    chart = new Chart(canvas, {
+      type: 'line',
+      data: { labels: months, datasets: datasets },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: { y: { beginAtZero: true, ticks: { precision: 0 } } },
+        plugins: { legend: { display: true, position: 'top', labels: { boxWidth: 10, font: { size: 11 } } } }
+      }
+    });
+  }
+
+  load().then(render);
+})();
+</script>
+</body>
+</html>
