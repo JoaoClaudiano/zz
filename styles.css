@@ -229,3 +229,29 @@ body { margin: 0; }
   position: absolute;
   width: 1px;
 }
+#app-root .small-muted {
+  font-size: 11px;
+  color: var(--ink-soft);
+}
+#app-root .series-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 12px;
+}
+#app-root .series-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 10px 12px;
+}
+#app-root .series-card h3 {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 600;
+}
+#app-root .map-wrap {
+  height: 380px;
+  background: #dce6e3;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}

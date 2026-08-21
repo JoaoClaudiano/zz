@@ -1,0 +1,74 @@
+[
+  {
+    "unit_id": "230440001",
+    "cnes": "2680011",
+    "name": "UPA Papicu",
+    "type": "UPA",
+    "city": "Fortaleza",
+    "district": "Papicu",
+    "address": "Av. Eng. Santana Júnior, 1989",
+    "lat": -3.739746,
+    "lng": -38.483786,
+    "source": "CNES"
+  },
+  {
+    "unit_id": "230440002",
+    "cnes": "2680020",
+    "name": "UBS César Cals",
+    "type": "Posto de saúde / UBS",
+    "city": "Fortaleza",
+    "district": "Papicu",
+    "address": "Rua Bento Albuquerque, 1105",
+    "lat": -3.742683,
+    "lng": -38.480577,
+    "source": "CNES"
+  },
+  {
+    "unit_id": "230440003",
+    "cnes": "2680038",
+    "name": "UPA Itaperi",
+    "type": "UPA",
+    "city": "Fortaleza",
+    "district": "Itaperi",
+    "address": "Av. Silas Munguba, 5700",
+    "lat": -3.786604,
+    "lng": -38.55431,
+    "source": "CNES"
+  },
+  {
+    "unit_id": "230440004",
+    "cnes": "2680046",
+    "name": "UBS Mattos Dourado",
+    "type": "Posto de saúde / UBS",
+    "city": "Fortaleza",
+    "district": "Serrinha",
+    "address": "Rua Domingos Jaguaribe, 1500",
+    "lat": -3.769975,
+    "lng": -38.551519,
+    "source": "CNES"
+  },
+  {
+    "unit_id": "230440005",
+    "cnes": "2680054",
+    "name": "Hospital Infantil Albert Sabin",
+    "type": "Hospital de referência",
+    "city": "Fortaleza",
+    "district": "Vila União",
+    "address": "Rua Tertuliano Sales, 544",
+    "lat": -3.762752,
+    "lng": -38.541149,
+    "source": "CNES"
+  },
+  {
+    "unit_id": "230440006",
+    "cnes": "2680062",
+    "name": "Frotinha da Parangaba",
+    "type": "Hospital de referência",
+    "city": "Fortaleza",
+    "district": "Parangaba",
+    "address": "Av. Gen. Osório de Paiva, 1127",
+    "lat": -3.773167,
+    "lng": -38.567823,
+    "source": "CNES"
+  }
+]
