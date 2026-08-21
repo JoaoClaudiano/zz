@@ -1,43 +1,49 @@
 # Painel comparativo de doenças respiratórias por unidade de saúde
 
-Painel web para comparar a incidência de casos respiratórios (CID-10, capítulo J)
-entre diferentes UPAs, postos de saúde ou hospitais de referência — por exemplo,
-a região do Terminal do Papicu vs. Itaperi/Serrinha, em Fortaleza-CE.
+Painel web com backend intermediário para:
 
-## Como usar
+- Buscar automaticamente unidades de saúde (UPA, UBS, hospitais) por região;
+- Consultar séries mensais de atendimentos/internações respiratórias;
+- Exibir os dados em tabela, gráfico e mapa geolocalizado.
 
-1. Abra o site publicado (ou o `index.html` localmente).
-2. Cadastre as unidades que quer comparar (nome, bairro, tipo).
-3. Lance os dados mês a mês — os números vêm do TabNet/SIH-SUS, do SISAB
-   ou de qualquer outra fonte que você tenha apurado manualmente.
-4. Marque duas ou mais unidades na seção "Comparar" para ver os indicadores e o gráfico.
+## Arquitetura
 
-## Funcionalidades principais
+- **Frontend estático**: `index.html`, `styles.css`, `app.js`
+- **Backend/API intermediária**: `server.js`
+- **Fontes normalizadas locais (simulação ETL)**:
+  - `data/cnes_units.json` (cadastro CNES de unidades)
+  - `data/respiratory_monthly.json` (produção mensal SIH/SUS e SISAB)
 
-- Cadastro de unidades de saúde e seleção para comparação.
-- Lançamento manual de dados por mês (`AAAA-MM`) com validações de consistência.
-- Importação de CSV com relatório de erros por linha.
-- Comparação com filtro por período (todos os meses, últimos 12 meses e por ano).
-- Métricas por unidade: total respiratório, taxa respiratória, variação mensal e tendência.
-- Exportação e importação de backup completo em JSON.
-- Confirmação antes de remover unidade ou registro.
-- Fallback de mensagem quando o Chart.js não estiver disponível.
+O backend atua como proxy/camada de normalização, com cache em memória e atualização periódica.
 
-## Sobre os dados
+## Endpoints
 
-Este painel **não busca dados automaticamente** do DATASUS — não existe API
-pública de internações liberada para uso direto do navegador. A entrada de
-dados é manual ou via importação de CSV simples (`ano-mes,casos_resp,total`).
+- `GET /api/health`  
+  status da API e última atualização em cache.
 
-Os dados ficam salvos no `localStorage` do navegador. Para manter cópia externa,
-use o recurso de backup JSON.
+- `GET /api/units?city=&district=&type=&q=`  
+  busca automática de unidades por filtros de região/tipo/texto.
 
-## Publicando no GitHub Pages
+- `GET /api/series?unitId=<ID>&from=AAAA-MM&to=AAAA-MM`  
+  série mensal respiratória da unidade (deduplicada por competência).
 
-1. Crie um repositório no GitHub e suba este conteúdo (veja instruções no chat).
-2. Em **Settings > Pages**, em "Source", selecione a branch `main` e a pasta `/root`.
-3. Salve — o GitHub publica em `https://SEU-USUARIO.github.io/NOME-DO-REPO/`.
+## Como executar
 
-## Licença
+```bash
+npm install
+npm start
+```
 
-Uso livre para fins pessoais e educacionais.
+Acesse: `http://localhost:3000`
+
+## Regras implementadas
+
+- Competência mensal validada em formato `AAAA-MM`;
+- Deduplicação por mês mantendo o registro mais recente;
+- Consistência entre casos respiratórios e casos totais;
+- Exibição de fonte e última atualização no painel.
+
+## Observações
+
+- O projeto está preparado para plugar conectores reais de CNES/SIH/SISAB no backend.
+- No estado atual, os dados vêm dos arquivos em `data/` para garantir execução local estável.

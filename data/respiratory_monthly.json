@@ -1,0 +1,44 @@
+[
+  { "unit_id": "230440001", "competencia": "2025-01", "resp_cases": 64, "total_cases": 402, "source": "SIH/SUS", "updated_at": "2026-08-10T10:00:00Z" },
+  { "unit_id": "230440001", "competencia": "2025-02", "resp_cases": 70, "total_cases": 415, "source": "SIH/SUS", "updated_at": "2026-08-10T10:00:00Z" },
+  { "unit_id": "230440001", "competencia": "2025-03", "resp_cases": 78, "total_cases": 420, "source": "SIH/SUS", "updated_at": "2026-08-10T10:00:00Z" },
+  { "unit_id": "230440001", "competencia": "2025-04", "resp_cases": 61, "total_cases": 390, "source": "SIH/SUS", "updated_at": "2026-08-10T10:00:00Z" },
+  { "unit_id": "230440001", "competencia": "2025-05", "resp_cases": 55, "total_cases": 374, "source": "SIH/SUS", "updated_at": "2026-08-10T10:00:00Z" },
+  { "unit_id": "230440001", "competencia": "2025-06", "resp_cases": 48, "total_cases": 360, "source": "SIH/SUS", "updated_at": "2026-08-10T10:00:00Z" },
+
+  { "unit_id": "230440002", "competencia": "2025-01", "resp_cases": 31, "total_cases": 255, "source": "SISAB", "updated_at": "2026-08-10T11:00:00Z" },
+  { "unit_id": "230440002", "competencia": "2025-02", "resp_cases": 35, "total_cases": 262, "source": "SISAB", "updated_at": "2026-08-10T11:00:00Z" },
+  { "unit_id": "230440002", "competencia": "2025-03", "resp_cases": 38, "total_cases": 280, "source": "SISAB", "updated_at": "2026-08-10T11:00:00Z" },
+  { "unit_id": "230440002", "competencia": "2025-04", "resp_cases": 33, "total_cases": 270, "source": "SISAB", "updated_at": "2026-08-10T11:00:00Z" },
+  { "unit_id": "230440002", "competencia": "2025-05", "resp_cases": 29, "total_cases": 250, "source": "SISAB", "updated_at": "2026-08-10T11:00:00Z" },
+  { "unit_id": "230440002", "competencia": "2025-06", "resp_cases": 27, "total_cases": 248, "source": "SISAB", "updated_at": "2026-08-10T11:00:00Z" },
+
+  { "unit_id": "230440003", "competencia": "2025-01", "resp_cases": 72, "total_cases": 430, "source": "SIH/SUS", "updated_at": "2026-08-10T12:00:00Z" },
+  { "unit_id": "230440003", "competencia": "2025-02", "resp_cases": 79, "total_cases": 442, "source": "SIH/SUS", "updated_at": "2026-08-10T12:00:00Z" },
+  { "unit_id": "230440003", "competencia": "2025-03", "resp_cases": 85, "total_cases": 455, "source": "SIH/SUS", "updated_at": "2026-08-10T12:00:00Z" },
+  { "unit_id": "230440003", "competencia": "2025-04", "resp_cases": 80, "total_cases": 448, "source": "SIH/SUS", "updated_at": "2026-08-10T12:00:00Z" },
+  { "unit_id": "230440003", "competencia": "2025-05", "resp_cases": 66, "total_cases": 420, "source": "SIH/SUS", "updated_at": "2026-08-10T12:00:00Z" },
+  { "unit_id": "230440003", "competencia": "2025-06", "resp_cases": 60, "total_cases": 405, "source": "SIH/SUS", "updated_at": "2026-08-10T12:00:00Z" },
+  { "unit_id": "230440003", "competencia": "2025-06", "resp_cases": 62, "total_cases": 407, "source": "SIH/SUS", "updated_at": "2026-08-12T12:00:00Z" },
+
+  { "unit_id": "230440004", "competencia": "2025-01", "resp_cases": 28, "total_cases": 210, "source": "SISAB", "updated_at": "2026-08-10T13:00:00Z" },
+  { "unit_id": "230440004", "competencia": "2025-02", "resp_cases": 30, "total_cases": 218, "source": "SISAB", "updated_at": "2026-08-10T13:00:00Z" },
+  { "unit_id": "230440004", "competencia": "2025-03", "resp_cases": 36, "total_cases": 230, "source": "SISAB", "updated_at": "2026-08-10T13:00:00Z" },
+  { "unit_id": "230440004", "competencia": "2025-04", "resp_cases": 32, "total_cases": 224, "source": "SISAB", "updated_at": "2026-08-10T13:00:00Z" },
+  { "unit_id": "230440004", "competencia": "2025-05", "resp_cases": 25, "total_cases": 215, "source": "SISAB", "updated_at": "2026-08-10T13:00:00Z" },
+  { "unit_id": "230440004", "competencia": "2025-06", "resp_cases": 22, "total_cases": 208, "source": "SISAB", "updated_at": "2026-08-10T13:00:00Z" },
+
+  { "unit_id": "230440005", "competencia": "2025-01", "resp_cases": 52, "total_cases": 360, "source": "SIH/SUS", "updated_at": "2026-08-10T14:00:00Z" },
+  { "unit_id": "230440005", "competencia": "2025-02", "resp_cases": 57, "total_cases": 372, "source": "SIH/SUS", "updated_at": "2026-08-10T14:00:00Z" },
+  { "unit_id": "230440005", "competencia": "2025-03", "resp_cases": 63, "total_cases": 390, "source": "SIH/SUS", "updated_at": "2026-08-10T14:00:00Z" },
+  { "unit_id": "230440005", "competencia": "2025-04", "resp_cases": 58, "total_cases": 382, "source": "SIH/SUS", "updated_at": "2026-08-10T14:00:00Z" },
+  { "unit_id": "230440005", "competencia": "2025-05", "resp_cases": 50, "total_cases": 365, "source": "SIH/SUS", "updated_at": "2026-08-10T14:00:00Z" },
+  { "unit_id": "230440005", "competencia": "2025-06", "resp_cases": 45, "total_cases": 350, "source": "SIH/SUS", "updated_at": "2026-08-10T14:00:00Z" },
+
+  { "unit_id": "230440006", "competencia": "2025-01", "resp_cases": 46, "total_cases": 298, "source": "SIH/SUS", "updated_at": "2026-08-10T15:00:00Z" },
+  { "unit_id": "230440006", "competencia": "2025-02", "resp_cases": 49, "total_cases": 305, "source": "SIH/SUS", "updated_at": "2026-08-10T15:00:00Z" },
+  { "unit_id": "230440006", "competencia": "2025-03", "resp_cases": 54, "total_cases": 320, "source": "SIH/SUS", "updated_at": "2026-08-10T15:00:00Z" },
+  { "unit_id": "230440006", "competencia": "2025-04", "resp_cases": 51, "total_cases": 315, "source": "SIH/SUS", "updated_at": "2026-08-10T15:00:00Z" },
+  { "unit_id": "230440006", "competencia": "2025-05", "resp_cases": 44, "total_cases": 302, "source": "SIH/SUS", "updated_at": "2026-08-10T15:00:00Z" },
+  { "unit_id": "230440006", "competencia": "2025-06", "resp_cases": 40, "total_cases": 290, "source": "SIH/SUS", "updated_at": "2026-08-10T15:00:00Z" }
+]
