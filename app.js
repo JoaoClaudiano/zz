@@ -1,6 +1,6 @@
 (function () {
   var PALETTE = ['#2E6E62', '#C98A2E', '#4A3AA7', '#C1442D', '#1BAF7A', '#2A78D6', '#E87BA4', '#008300'];
-  var API_BASE = '/api';
+  var API_BASE = './api';
 
   var state = {
     query: {
