@@ -1,0 +1,231 @@
+body { margin: 0; }
+
+#app-root {
+  --paper: #EAF0EE;
+  --ink: #122025;
+  --ink-soft: #334540;
+  --line: #AFC0B9;
+  --brick: #B83A24;
+  --brick-ink: #6B2216;
+  --teal: #1F5B51;
+  --teal-bg: #D3E5E0;
+  --ochre: #9A6417;
+  font-family: 'IBM Plex Sans', -apple-system, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.5;
+}
+
+#app-root * { box-sizing: border-box; }
+#app-root .masthead { border-bottom: 3px double var(--ink); padding: 20px 20px 14px; }
+#app-root .eyebrow {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--brick-ink);
+  text-transform: uppercase;
+  margin: 0 0 6px;
+}
+#app-root h1 {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-weight: 600;
+  font-size: 26px;
+  margin: 0 0 8px;
+  line-height: 1.15;
+}
+#app-root .meta-row {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: var(--ink-soft);
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+  margin-top: 8px;
+}
+#app-root section { padding: 20px; border-bottom: 1px solid var(--line); }
+#app-root section:last-child { border-bottom: none; }
+#app-root h2 {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 17px;
+  font-weight: 600;
+  margin: 0 0 4px;
+}
+#app-root .section-sub { font-size: 13px; color: var(--ink-soft); margin: 0 0 16px; }
+#app-root .unit-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+#app-root .unit-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--card-color, var(--teal));
+  border-radius: 4px;
+  padding: 12px 14px;
+}
+#app-root .unit-card .name { font-weight: 600; font-size: 14px; margin: 0 0 2px; }
+#app-root .unit-card .bairro { font-size: 12px; color: var(--ink-soft); margin: 0 0 8px; }
+#app-root .badge {
+  display: inline-block;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 2px 6px;
+  border-radius: 3px;
+  background: var(--teal-bg);
+  color: var(--teal);
+  margin-bottom: 8px;
+}
+#app-root .unit-stats { font-size: 12px; color: var(--ink-soft); margin-bottom: 8px; }
+#app-root .unit-stats b { color: var(--ink); font-family: 'IBM Plex Mono', monospace; }
+#app-root .unit-actions { display: flex; gap: 6px; }
+#app-root button {
+  font-family: 'IBM Plex Sans', sans-serif;
+  font-size: 12px;
+  padding: 6px 10px;
+  border: 1px solid var(--ink);
+  background: #fff;
+  color: var(--ink);
+  border-radius: 3px;
+  cursor: pointer;
+}
+#app-root button:hover { background: var(--ink); color: #fff; }
+#app-root button:focus-visible,
+#app-root input:focus-visible,
+#app-root select:focus-visible,
+#app-root textarea:focus-visible {
+  outline: 3px solid #005fcc;
+  outline-offset: 2px;
+}
+#app-root button.primary { background: var(--brick); border-color: var(--brick); color: #fff; }
+#app-root button.primary:hover { background: var(--brick-ink); border-color: var(--brick-ink); }
+#app-root button.danger { border-color: var(--brick); color: var(--brick-ink); }
+#app-root button.danger:hover { background: var(--brick); color: #fff; }
+#app-root button.small { padding: 3px 8px; font-size: 11px; }
+#app-root form.inline-form {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 14px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+  align-items: end;
+}
+#app-root label {
+  display: block;
+  font-size: 11px;
+  color: var(--ink-soft);
+  margin-bottom: 3px;
+  font-family: 'IBM Plex Mono', monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+#app-root input,
+#app-root select,
+#app-root textarea {
+  width: 100%;
+  padding: 7px 8px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  font-size: 13px;
+  font-family: 'IBM Plex Sans', sans-serif;
+  background: #fcfdfc;
+  color: var(--ink);
+}
+#app-root textarea {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  min-height: 90px;
+  resize: vertical;
+}
+#app-root table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 10px; }
+#app-root th {
+  text-align: left;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  border-bottom: 1px solid var(--ink);
+  padding: 5px 6px;
+}
+#app-root td { padding: 5px 6px; border-bottom: 1px solid var(--line); font-family: 'IBM Plex Mono', monospace; }
+#app-root .checks { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+#app-root .check-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 5px 12px 5px 8px;
+  font-size: 12px;
+}
+#app-root .check-item input { width: auto; }
+#app-root .swatch { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+#app-root .metric-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 10px;
+  margin-bottom: 18px;
+}
+#app-root .metric-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 10px 12px;
+  border-top: 3px solid var(--card-color, var(--teal));
+}
+#app-root .metric-card .m-label { font-size: 11px; color: var(--ink-soft); margin: 0 0 4px; }
+#app-root .metric-card .m-value {
+  font-family: 'Source Serif 4', Georgia, serif;
+  font-size: 22px;
+  font-weight: 600;
+  margin: 0;
+}
+#app-root .empty { text-align: center; padding: 30px 16px; color: var(--ink-soft); font-size: 13px; }
+#app-root .empty b { color: var(--ink); }
+#app-root .toast { font-size: 12px; color: var(--brick-ink); margin-top: 8px; min-height: 16px; }
+#app-root .error-list {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border: 1px solid #ce8f85;
+  background: #fff5f3;
+  color: #8d2413;
+  font-size: 12px;
+  border-radius: 3px;
+}
+#app-root .error-list ul { margin: 0; padding-left: 16px; }
+#app-root details { margin-bottom: 14px; }
+#app-root summary { cursor: pointer; font-size: 12px; color: var(--teal); font-weight: 600; }
+#app-root .csv-help {
+  font-size: 11px;
+  color: var(--ink-soft);
+  margin: 6px 0;
+  font-family: 'IBM Plex Mono', monospace;
+  background: #fff;
+  padding: 8px;
+  border-radius: 3px;
+  border: 1px solid var(--line);
+}
+#app-root .period-filter-wrap {
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 320px;
+}
+#app-root .sr-only {
+  border: 0;
+  clip: rect(0, 0, 0, 0);
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  padding: 0;
+  position: absolute;
+  width: 1px;
+}
